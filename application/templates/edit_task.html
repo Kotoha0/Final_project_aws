@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Edit Task</h2>
+<form action="/edit/{{ task[0] }}" method="POST" enctype="multipart/form-data">
+    <label for="title">Title:</label>
+    <input type="text" id="title" name="title" value="{{ task[1] }}" required>
+    
+    <label for="description">Description:</label>
+    <textarea id="description" name="description">{{ task[2] }}</textarea>
+    
+    <label for="status">Status:</label>
+    <select id="status" name="status">
+        <option value="Ongoing" {% if task[3] == 'Ongoing' %}selected{% endif %}>Ongoing</option>
+        <option value="Completed" {% if task[3] == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+    
+    {% if task[4] %}  <!-- Check if a file_path exists -->
+    <p>Current File:</p>
+    {% if task[4].endswith(('.png', '.jpg', '.jpeg', '.gif')) %}  <!-- Check if the file is an image -->
+    <img src="{{ url_for('uploaded_file', filename=task[4].split('/')[-1]) }}" alt="Task Image" style="max-width: 300px; max-height: 300px;">
+    {% else %}
+    <a href="{{ url_for('uploaded_file', filename=task[4].split('/')[-1]) }}" target="_blank">View Current File</a>
+    {% endif %}
+    {% endif %}
+    
+    <label for="file">Upload New File:</label>
+    <input type="file" id="file" name="file">
+    
+    <button type="submit">Update Task</button>
+</form>
+{% endblock %}

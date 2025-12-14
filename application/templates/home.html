@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>All Tasks</h2>
+<ul>
+    {% for task in tasks %}
+    <li>
+        <strong>{{ task[1] }}</strong> - {{ task[2] }} ({{ task[3] }})
+        {% if task[4] %}  <!-- Check if a file_path exists -->
+        <br>
+        {% if task[4].endswith(('.png', '.jpg', '.jpeg', '.gif')) %}  <!-- Check if the file is an image -->
+        <img src="{{ url_for('uploaded_file', filename=task[4].split('/')[-1]) }}" alt="Task Image" style="max-width: 200px; max-height: 200px;">
+        {% else %}
+        <a href="{{ url_for('uploaded_file', filename=task[4].split('/')[-1]) }}" target="_blank">View File</a>
+        {% endif %}
+        {% endif %}
+        <br>
+        <a href="/edit/{{ task[0] }}">Edit</a> | 
+        <a href="/delete/{{ task[0] }}">Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
